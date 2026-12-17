@@ -1,0 +1,176 @@
+{
+ "audit": {
+  "judges": "two independent AI reviewers, blind to rules and outputs",
+  "receipt_attribution_correct": {
+   "judge_1": 0.9794,
+   "judge_2": 0.9794,
+   "n": 97
+  },
+  "top_term_is_real_concept": {
+   "after_tie_break": 0.9048,
+   "both_agree": 0.881,
+   "judge_1": 0.9524,
+   "judge_2": 0.881,
+   "n": 42
+  }
+ },
+ "control_recover_vs_novel": {
+  "all_52": {
+   "novel": {
+    "share_of_terms_from_title_or_abstract": 0.5095,
+    "share_responses_with_new_word": 0.6163
+   },
+   "recover": {
+    "share_of_terms_from_title_or_abstract": 0.593,
+    "share_responses_with_new_word": 0.3308
+   }
+  },
+  "held_out_42": {
+   "novel": {
+    "share_of_terms_from_title_or_abstract": 0.4939,
+    "share_responses_with_new_word": 0.624
+   },
+   "recover": {
+    "share_of_terms_from_title_or_abstract": 0.5856,
+    "share_responses_with_new_word": 0.3304
+   }
+  }
+ },
+ "note": "95% intervals: paper-level bootstrap, 2000 resamples, seed 20261217. held_out_42 = papers not used for tuning.",
+ "populations": {
+  "all_52": {
+   "distinct_primary_source_sentences_median": 29.0,
+   "mean_share_of_each_provider_using_top_term": {
+    "Anthropic": 0.4263,
+    "Google": 0.4333,
+    "Moonshot AI": 0.4981,
+    "OpenAI": 0.5192
+   },
+   "papers": 52,
+   "papers_by_top_term_share": {
+    ">=10%": 51,
+    ">=25%": 44,
+    ">=50%": 21,
+    ">=75%": 7
+   },
+   "papers_where_top_term_used_by_all_12_models": 19,
+   "papers_where_top_term_used_by_all_4_providers": 45,
+   "papers_where_top_term_used_by_all_4_providers_and_25pct": 42,
+   "share_of_hypotheses_using_top_body_term": {
+    "ci95": [
+     0.4107,
+     0.5314
+    ],
+    "mean": 0.4692,
+    "median": 0.4625,
+    "n": 52
+   },
+   "share_of_sourced_hypotheses_on_most_used_sentence": {
+    "ci95": [
+     0.2186,
+     0.2934
+    ],
+    "mean": 0.255,
+    "median": 0.2477,
+    "n": 52
+   },
+   "share_with_no_new_specific_word_by_model": {
+    "anthropic/claude-haiku-4.5": 0.4019,
+    "anthropic/claude-sonnet-4.5": 0.2558,
+    "anthropic/claude-sonnet-4.6": 0.2346,
+    "google/gemini-3.1-flash-lite": 0.3577,
+    "google/gemini-3.1-pro-preview": 0.4538,
+    "google/gemma-4-31b-it": 0.625,
+    "moonshotai/kimi-k2.6": 0.4077,
+    "moonshotai/kimi-k2.7-code": 0.4712,
+    "moonshotai/kimi-k3": 0.3269,
+    "openai/gpt-5": 0.2692,
+    "openai/gpt-5-mini": 0.3519,
+    "openai/gpt-5-nano": 0.4481
+   },
+   "share_with_no_new_specific_word_by_provider": {
+    "Anthropic": 0.2974,
+    "Google": 0.4788,
+    "Moonshot AI": 0.4019,
+    "OpenAI": 0.3564
+   },
+   "share_with_no_new_specific_word_per_paper": {
+    "ci95": [
+     0.338,
+     0.4268
+    ],
+    "mean": 0.3837,
+    "median": 0.3708,
+    "n": 52
+   },
+   "share_with_no_new_specific_word_pooled": 0.3837
+  },
+  "held_out_42": {
+   "distinct_primary_source_sentences_median": 29.5,
+   "mean_share_of_each_provider_using_top_term": {
+    "Anthropic": 0.446,
+    "Google": 0.446,
+    "Moonshot AI": 0.5008,
+    "OpenAI": 0.5468
+   },
+   "papers": 42,
+   "papers_by_top_term_share": {
+    ">=10%": 41,
+    ">=25%": 36,
+    ">=50%": 18,
+    ">=75%": 7
+   },
+   "papers_where_top_term_used_by_all_12_models": 17,
+   "papers_where_top_term_used_by_all_4_providers": 36,
+   "papers_where_top_term_used_by_all_4_providers_and_25pct": 34,
+   "share_of_hypotheses_using_top_body_term": {
+    "ci95": [
+     0.4196,
+     0.5552
+    ],
+    "mean": 0.4849,
+    "median": 0.4833,
+    "n": 42
+   },
+   "share_of_sourced_hypotheses_on_most_used_sentence": {
+    "ci95": [
+     0.2233,
+     0.3052
+    ],
+    "mean": 0.2646,
+    "median": 0.2572,
+    "n": 42
+   },
+   "share_with_no_new_specific_word_by_model": {
+    "anthropic/claude-haiku-4.5": 0.3881,
+    "anthropic/claude-sonnet-4.5": 0.2548,
+    "anthropic/claude-sonnet-4.6": 0.2238,
+    "google/gemini-3.1-flash-lite": 0.3714,
+    "google/gemini-3.1-pro-preview": 0.4619,
+    "google/gemma-4-31b-it": 0.631,
+    "moonshotai/kimi-k2.6": 0.4024,
+    "moonshotai/kimi-k2.7-code": 0.4381,
+    "moonshotai/kimi-k3": 0.3286,
+    "openai/gpt-5": 0.2595,
+    "openai/gpt-5-mini": 0.3167,
+    "openai/gpt-5-nano": 0.4357
+   },
+   "share_with_no_new_specific_word_by_provider": {
+    "Anthropic": 0.2889,
+    "Google": 0.4881,
+    "Moonshot AI": 0.3897,
+    "OpenAI": 0.3373
+   },
+   "share_with_no_new_specific_word_per_paper": {
+    "ci95": [
+     0.3272,
+     0.4304
+    ],
+    "mean": 0.376,
+    "median": 0.3667,
+    "n": 42
+   },
+   "share_with_no_new_specific_word_pooled": 0.376
+  }
+ }
+}
