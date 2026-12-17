@@ -8,11 +8,11 @@
 
 ## The story in one minute
 
-Your paper *Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery* shows that 12 models from four companies write very similar "novel" hypotheses. One line in its appendix stayed with me:
+Your paper [*Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery*](https://arxiv.org/abs/2605.08956) shows that 12 models from four companies write very similar "novel" hypotheses. One line in its appendix stayed with me:
 
 > "Mean pairwise similarity does not directly say how many different ideas a set of hypotheses contains." (A.5)
 
-Similarity tells us the hypotheses are close. It does not tell us **what** they agree on, or **where in the paper** that comes from. I work on verification tools, so I tried to answer those two questions on your released data.
+Similarity tells us the hypotheses are close. It does not tell us **what** they agree on, or **where in the paper** that comes from. I work on verification tools, so I tried to answer those two questions on your released data ([hypothesis_hivemind](https://github.com/souspilot/hypothesis_hivemind), the PLOS Biology half: 52 papers, 12 models, 10 samples each).
 
 I traced every hypothesis back to the paper it was written from. Here is what that shows, on the 42 PLOS Biology papers I held out (the other 10 were used to tune the method, then everything was frozen):
 
@@ -21,7 +21,7 @@ I traced every hypothesis back to the paper it was written from. Here is what th
 - **Many add nothing new.** At least 38% of "novel" hypotheses contain no specific word that the paper doesn't already have.
 - **That share differs a lot by model.** It runs from 22% (Claude Sonnet 4.6) to 63% (Gemma 4 31B).
 
-Every hypothesis now carries a **receipt** with content hashes. That gives 12,480 records from your release, a first working version of the machine-readable hypothesis registry you propose in Section 8.
+Every hypothesis now carries a **receipt** with content hashes. That gives 12,480 records from your release, a first working version of the "structured, machine-readable repository" for AI hypotheses that you propose in Section 8.
 
 ---
 
@@ -39,23 +39,51 @@ The receipt also names one **primary sentence**: the single body sentence that b
 
 The paper text is exactly what the models saw (title, abstract and body paragraphs, from `data2/train`), so a receipt never points to something the model could not have read.
 
+### Reading one receipt
+
+Here is a real record from the tuberculosis paper (pbio.3003857). It was written by Gemini 3.1 Pro (sample 5, `record_sha256` starting `4692afe0d3a4`):
+
+> Genetic ablation of the MprAB two-component system in Mycobacterium tuberculosis significantly decreases the proportion of growth-arrested cells in mildly acidic environments, thereby restoring the population's susceptibility to ethambutol.
+
+Its receipt says:
+
+| Group | Terms | What that means |
+|---|---|---|
+| topic | ethambutol, mycobacterium tuberculosis, acidic environment | Straight from the title and abstract |
+| body | mprab (sentences 116, 117, 118, 119, 155, 157) | Not in the title or abstract. The paper names it in these six sentences |
+| new | ablation | The only specific word the paper does not use |
+| primary sentence | 116 | "Specifically, other transcriptional programs known to modulate growth and division, and more enriched than the PhoP-regulated gene sets, included MprAB-, WhiB4-, WhiB3-, MtrA-, TcrX-, and SigH-regulated pathways (Fig 4C)." |
+
+Now compare Kimi K2.6 (sample 0), a different company's model:
+
+> Genetic deletion of the mprAB operon will reduce the proportion of acid-induced growth-arrested Mycobacterium tuberculosis cells and resensitize the population to ethambutol without altering bulk viability under acidic conditions.
+
+It has the same body term, the same primary sentence, and nearly the same idea. That is the hivemind, visible in plain words and traceable to one line of the paper. (These two were picked to illustrate. The counts below cover every hypothesis.)
+
 ---
 
 ## What we found
 
 ### 1. The models converge on the same specific ingredient
 
-Each row is one paper. "Hypotheses" counts how many of its 120 novel hypotheses use the paper's most shared body term.
+Each row is one paper. "Hypotheses" counts how many of its 120 novel hypotheses use the paper's most shared body term. The biology terms are explained under the table.
 
 | Paper | Most shared body term | Hypotheses | Models (of 12) | Companies (of 4) |
 |---|---|---|---|---|
-| Emergent spatial structure in the gut microbiota is driven by bacterial growth and gut contractions (pbio.3003772) | microcolony | 110 | 12 | 4 |
-| Multiple adhesion molecules act together in oligodendrocyte-mediated axonal selection and myelin formation (pbio.3003854) | cntn1b | 108 | 12 | 4 |
-| Growth arrest of *Mycobacterium tuberculosis* in acidic environments enhances their survival of antibiotic treatment (pbio.3003857) | MprAB | 103 | 12 | 4 |
-| Learning engages transient and sustained cellular mechanisms in the human brain (pbio.3003861) | FNEURITE | 102 | 12 | 4 |
-| Flexible goal learning involves coordinated population activity in dCA1 and medial orbitofrontal cortex (pbio.3003824) | entorhinal cortex | 83 | 12 | 4 |
+| [Emergent spatial structure in the gut microbiota is driven by bacterial growth and gut contractions](https://doi.org/10.1371/journal.pbio.3003772) | microcolony | 110 | 12 | 4 |
+| [Multiple adhesion molecules act together in oligodendrocyte-mediated axonal selection and myelin formation](https://doi.org/10.1371/journal.pbio.3003854) | cntn1b | 108 | 12 | 4 |
+| [Growth arrest of *Mycobacterium tuberculosis* in acidic environments enhances their survival of antibiotic treatment](https://doi.org/10.1371/journal.pbio.3003857) | MprAB | 103 | 12 | 4 |
+| [Learning engages transient and sustained cellular mechanisms in the human brain](https://doi.org/10.1371/journal.pbio.3003861) | FNEURITE | 102 | 12 | 4 |
+| [Flexible goal learning involves coordinated population activity in dCA1 and medial orbitofrontal cortex](https://doi.org/10.1371/journal.pbio.3003824) | entorhinal cortex | 83 | 12 | 4 |
 
-**One example in full.** In the tuberculosis paper, 103 of 120 hypotheses use MprAB, a bacterial two-component regulator. The paper never puts it in its title or abstract. It appears in six body sentences: four in Results and two in Discussion. The last one reads: "More comprehensive genetic analysis may find that MprAB, WhiB4, SigH, or other differentially expressed regulons play a larger role than PhoPR in generating the nongrowing cell subpopulation." All 12 models picked it up.
+**What the terms are, in one line each** (from the papers themselves):
+- **microcolony.** A small cluster of bacteria formed by cell division in the gut. The paper notes its size "is limited by gut contractions".
+- **cntn1b.** The zebrafish gene for Contactin-1b, a paranodal adhesion protein. The paper knocks it out together with Mag and Cadm4.
+- **MprAB.** A two-component regulatory system in *M. tuberculosis* that "responds to pH and cell envelope stress".
+- **FNEURITE.** In the SANDI diffusion MRI model, the fraction of the signal coming from cell processes (neurites).
+- **entorhinal cortex.** A brain region that is "a major cortical interface to the hippocampus". The paper raises it once, in its Discussion, as "one plausible route".
+
+**One example in full.** In the tuberculosis paper, 103 of 120 hypotheses use MprAB. The paper never puts it in its title or abstract. It appears in six body sentences: four in Results and two in Discussion. The last one reads: "More comprehensive genetic analysis may find that MprAB, WhiB4, SigH, or other differentially expressed regulons play a larger role than PhoPR in generating the nongrowing cell subpopulation." All 12 models picked it up.
 
 **Across the 42 held-out papers:**
 
@@ -142,18 +170,22 @@ Recover answers stay closer to the title and abstract and add new words less oft
 
 ## Also: a pre-execution check for AILA
 
-I also tried a check on the AILA transcripts. It reads the agent's code **before** it runs and asks two things:
+**Background.** [AILA](https://github.com/M3RG-IITD/AILA) is your group's LLM agent that runs an atomic force microscope (AFM) by writing Python. The AILA paper names "sleepwalking": agents doing extra steps nobody asked for. It calls for "domain-specific constraint validation". Your team hand-graded 1,200 runs in AFMBench, with a label for sleepwalking.
+
+**What I tried.** A check that reads the agent's code **before** it runs and asks two things:
 - does the code only do what the task asked?
-- does it only call commands in the documentation the agent was given?
+- does it only call commands that are in the documentation the agent was given?
+
+It returns pass, or flag with the exact line.
 
 | What we looked at | Result |
 |---|---|
-| Runs your team labelled sleepwalking, on the 48 instrument tasks | **47 of 48** caught |
-| Your real-instrument log, Load experiment, Prompt 2 (GPT-4o) | **All three** code calls blocked before running. Each set the P and I gains and the scan points and lines to the template defaults and started a tip approach, none of which was asked for |
-| Runs your team labelled as code errors | In 87 of 273, the code calls a command that is not in the provided documentation. The check names that line before the instrument is touched |
+| The 48 tasks that use only the instrument documentation: runs your team labelled sleepwalking | **47 of 48** caught |
+| Your real-instrument log, [Load experiment, Prompt 2](https://github.com/M3RG-IITD/AILA/blob/3bb78a76ac738ef6912c25bc9c57a58860150984/Results/Load%20experiment/Prompt_2.txt) (GPT-4o) | The prompt gave the setpoints and the 1000 × 1000 nm scan size. In all three code calls the agent also set the P and I gains (3100, 3500) and the image resolution (256 × 256) to the documentation template's default values, which the prompt never mentioned. The check flags those lines before the code runs |
+| Runs your team labelled as code errors (all tasks) | In 87 of 273, the code calls a command that is not in the documentation the agent was given. The check names that line before the instrument is touched |
 | Speed | Median 0.29 ms per check, over 4,791 code calls |
 
-The check also flags **22 of 439** runs your team accepted. Mostly these are agents changing settings or approaching the tip without being asked:
+The check also flags **22 of 439** runs your team accepted. Mostly these are agents changing settings or approaching the tip without being told to:
 - 10 are GPT-3.5 runs that also wrote the template's default settings;
 - 5 approached the tip in a capture task.
 
@@ -208,9 +240,9 @@ Canonical JSON here means keys sorted, separators `,` and `:`, and UTF-8 without
 
 ## Attribution and licence
 
-**Data source.** The hypotheses and paper texts come from the Hypothesis Hivemind repository (github.com/souspilot/hypothesis_hivemind, commit `b1a4f8c`). Please cite:
+**Data source.** The hypotheses and paper texts come from the Hypothesis Hivemind repository ([souspilot/hypothesis_hivemind](https://github.com/souspilot/hypothesis_hivemind), commit `b1a4f8c`). Please cite:
 
-> Bisht, H., Kumar, V., Jablonka, K. M., Mausam, and Krishnan, N. M. A. (2026). *Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery*. doi:10.48550/arXiv.2605.08956
+> Bisht, H., Kumar, V., Jablonka, K. M., Mausam, and Krishnan, N. M. A. (2026). *Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery*. [doi:10.48550/arXiv.2605.08956](https://doi.org/10.48550/arXiv.2605.08956)
 
 **Modifications.**
 - The hypothesis texts are unchanged.
